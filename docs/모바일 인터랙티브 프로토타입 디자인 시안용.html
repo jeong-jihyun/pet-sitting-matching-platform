@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f8f7"><title>PAWLINK · 반려동물 돌봄 매칭</title>
+<style>
+:root{--ink:#263442;--navy:#17324d;--teal:#2f8f83;--mint:#eaf5f1;--bg:#f5f8f7;--line:#dce5e8;--muted:#71808b;--orange:#f3a65a;--white:#fff;--red:#c64b4b}
+*{box-sizing:border-box}body{margin:0;background:#e9efed;color:var(--ink);font-family:Inter,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:480px;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(82px + env(safe-area-inset-bottom));box-shadow:0 0 50px #18364a14}
+.top{height:64px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,248,247,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.8px;color:var(--navy)}.brand span{color:var(--teal)}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:white;border-radius:14px;width:38px;height:38px;color:var(--navy)}
+main{padding:8px 20px 24px}.screen{display:none}.screen.active{display:block}.eyebrow{font-size:11px;letter-spacing:1.3px;color:var(--teal);font-weight:800}.title{font-size:26px;line-height:1.25;letter-spacing:-1px;color:var(--navy);margin:7px 0}.sub{font-size:13px;line-height:1.6;color:var(--muted)}
+.hero{margin:12px 0 22px;border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,#e1f1eb,#f5eadb);position:relative;overflow:hidden;min-height:174px}
+.hero h2{font-size:23px;line-height:1.3;margin:8px 0;color:var(--navy);max-width:230px}.hero p{font-size:12px;color:#61746f;margin:0 0 15px}.hero .orb{position:absolute;right:-16px;bottom:-24px;width:154px;height:154px;border-radius:50%;background:#ffffff85;display:grid;place-items:center;font-size:82px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:750;font-size:14px}.primary{background:var(--teal);color:white}.secondary{background:var(--mint);color:var(--teal)}.outline{background:white;border:1px solid var(--line);color:var(--navy)}.full{width:100%}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 0 12px}.section-head h3{font-size:17px;margin:0;color:var(--navy)}.link{color:var(--teal);font-size:12px;font-weight:750;background:none;border:0}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.service{border:1px solid var(--line);background:white;border-radius:17px;padding:13px 4px;text-align:center}.service .emoji{font-size:24px;display:block;margin-bottom:7px}.service b{font-size:11px}
+.card{background:white;border:1px solid #e7edeb;border-radius:20px;padding:15px;margin:10px 0;box-shadow:0 5px 18px #17324d08}.sitter{display:flex;gap:12px;align-items:center}.avatar{width:64px;height:64px;border-radius:19px;background:#e8f1ed;display:grid;place-items:center;font-size:35px;flex-shrink:0}.sitter h4{margin:0 0 5px;font-size:15px;color:var(--navy)}.meta{font-size:11px;color:var(--muted);line-height:1.7}.badge{display:inline-flex;padding:4px 7px;border-radius:7px;background:var(--mint);color:#28776d;font-size:10px;font-weight:750;margin-right:4px}.price{font-weight:850;color:var(--navy);font-size:15px;white-space:nowrap}.rating{color:#b57929;font-size:12px;font-weight:750}
+.searchbar{display:flex;gap:8px;background:white;border:1px solid var(--line);padding:8px;border-radius:16px;margin:16px 0}.searchbar input{border:0;outline:0;min-width:0;flex:1;padding:5px}.chips{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:8px 12px;font-size:11px;color:var(--muted)}.chip.active{background:var(--mint);border-color:#b6d9cf;color:var(--teal);font-weight:800}
+.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:750;color:var(--navy);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:white;padding:13px;color:var(--ink);outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2f8f8318}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.divider{height:1px;background:var(--line);margin:14px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.status{font-size:10px;border-radius:20px;padding:5px 9px;background:#fff1d9;color:#95651c;font-weight:800}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:calc(72px + env(safe-area-inset-bottom));padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(15px);z-index:20}.tab{border:0;background:transparent;color:#8a969e;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}.tab .ico{font-size:20px}.tab.active{color:var(--teal)}
+.detail-hero{height:190px;border-radius:24px;background:linear-gradient(145deg,#e8f2ee,#f7e8d7);display:grid;place-items:center;font-size:100px;margin:12px 0}
+.notice{padding:12px 14px;border-radius:14px;background:#fff6e9;color:#795d34;font-size:11px;line-height:1.6}
+.sticky-cta{position:sticky;bottom:80px;background:linear-gradient(transparent,var(--bg) 24%);padding:18px 0 6px;margin-top:10px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty .emoji{font-size:38px}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 16px;border-radius:12px;font-size:12px;z-index:50;display:none;max-width:90%;box-shadow:0 8px 24px #0002}
+@media(min-width:700px){body{padding:24px}.app{border-radius:28px;overflow:hidden;min-height:850px}.bottom{bottom:24px;border-radius:0 0 28px 28px}.top{border-radius:28px 28px 0 0}}
+</style></head><body><div class="app">
+<header class="top"><div class="brand">paw<span>link</span><small style="font-size:9px;color:#82918f;margin-left:6px;letter-spacing:1px">CARE TOGETHER</small></div><div class="top-actions"><button class="iconbtn" onclick="toast('알림함은 컨셉 화면입니다.')">♧</button><button class="iconbtn" onclick="go('mypage')">●</button></div></header>
+<main>
+<section id="home" class="screen active">
+<div class="eyebrow">YOUR PET, OUR CARE</div><h1 class="title">오늘도 안심하고<br>맡길 수 있도록.</h1><p class="sub">우리 동네에서 믿을 수 있는 돌봄 파트너를 찾아보세요.</p>
+<div class="hero"><div class="eyebrow">PAWLINK MATCH</div><h2>우리 아이에게<br>꼭 맞는 시터 찾기</h2><p>지역과 일정에 맞춘 돌봄 파트너</p><button class="btn primary" onclick="go('search')">시터 찾아보기 →</button><div class="orb">🐕</div></div>
+<div class="section-head"><h3>어떤 돌봄이 필요하세요?</h3></div><div class="services">
+<button class="service" onclick="chooseService('산책')"><span class="emoji">🦮</span><b>산책</b></button><button class="service" onclick="chooseService('방문 돌봄')"><span class="emoji">🏡</span><b>방문 돌봄</b></button><button class="service" onclick="chooseService('데이케어')"><span class="emoji">☀️</span><b>데이케어</b></button><button class="service" onclick="chooseService('숙박 돌봄')"><span class="emoji">🌙</span><b>숙박 돌봄</b></button></div>
+<div class="section-head"><h3>추천 돌봄 파트너</h3><button class="link" onclick="go('search')">전체 보기 →</button></div>
+<div class="card sitter" onclick="openSitter('김하늘')"><div class="avatar">👩🏻</div><div style="flex:1"><h4>김하늘 <span class="rating">★ 4.9</span></h4><div class="meta">마포구 · 돌봄 128회 · 3년 경험</div><span class="badge">신원 확인</span><span class="badge">교육 이수</span></div><div class="price">30,000원~</div></div>
+<div class="card sitter" onclick="openSitter('박서준')"><div class="avatar">👨🏻</div><div style="flex:1"><h4>박서준 <span class="rating">★ 4.8</span></h4><div class="meta">서대문구 · 돌봄 86회 · 2년 경험</div><span class="badge">신원 확인</span></div><div class="price">25,000원~</div></div>
+<div class="notice">안전 안내 · 검증 배지는 확인된 항목만 표시합니다. 실제 서비스 전 신원·자격·보험 확인 범위를 확인하세요.</div>
+</section>
+<section id="search" class="screen"><div class="eyebrow">DISCOVER SITters</div><h1 class="title">돌봄 파트너 찾기</h1><p class="sub">조건에 맞는 시터를 비교하고 선택하세요.</p>
+<div class="searchbar"><span>⌕</span><input id="region" placeholder="지역을 입력하세요" value="마포구"><button class="btn secondary" onclick="filterSitters()">검색</button></div>
+<div class="chips"><button class="chip active" onclick="toggleChip(this)">전체</button><button class="chip" onclick="toggleChip(this)">산책</button><button class="chip" onclick="toggleChip(this)">방문 돌봄</button><button class="chip" onclick="toggleChip(this)">데이케어</button><button class="chip" onclick="toggleChip(this)">숙박</button></div>
+<div class="grid2"><div class="field"><label>돌봄 날짜</label><input id="date" type="date" value="2026-12-20"></div><div class="field"><label>반려동물</label><select id="pet"><option>강아지</option><option>고양이</option><option>기타</option></select></div></div>
+<div class="row"><b style="font-size:13px">조건에 맞는 시터 <span id="resultCount">3</span>명</b><button class="link" onclick="toast('추천순으로 정렬했습니다.')">추천순 ▾</button></div>
+<div id="sitterResults">
+<div class="card sitter" data-tags="산책 방문 돌봄 데이케어" onclick="openSitter('김하늘')"><div class="avatar">👩🏻</div><div style="flex:1"><h4>김하늘 <span class="rating">★ 4.9</span></h4><div class="meta">마포구 · 128회 · 소형/중형견</div><span class="badge">신원 확인</span><span class="badge">교육 이수</span></div><div class="price">30,000원</div></div>
+<div class="card sitter" data-tags="산책 숙박" onclick="openSitter('박서준')"><div class="avatar">👨🏻</div><div style="flex:1"><h4>박서준 <span class="rating">★ 4.8</span></h4><div class="meta">서대문구 · 86회 · 소형견/고양이</div><span class="badge">신원 확인</span></div><div class="price">25,000원</div></div>
+<div class="card sitter" data-tags="방문 돌봄 데이케어" onclick="openSitter('이소연')"><div class="avatar">👩🏼</div><div style="flex:1"><h4>이소연 <span class="rating">★ 5.0</span></h4><div class="meta">마포구 · 42회 · 고양이 전문</div><span class="badge">신원 확인</span><span class="badge">고양이 케어</span></div><div class="price">28,000원</div></div>
+</div><p class="sub">검색 결과는 샘플 데이터입니다. 실제 위치·가용 일정·후기 검증은 서버 연동 후 제공됩니다.</p>
+</section>
+<section id="sitterDetail" class="screen"><button class="link" onclick="go('search')">← 검색 결과</button><div class="detail-hero" id="detailAvatar">👩🏻</div><div class="row"><div><div class="eyebrow">VERIFIED CARE PARTNER</div><h1 class="title" id="detailName">김하늘</h1><div class="rating">★ 4.9 · 후기 38개</div></div><span class="badge">확인 항목 보기</span></div>
+<p class="sub">반려동물과 충분히 교감하며 일정과 돌봄 기록을 꼼꼼하게 공유합니다.</p>
+<div class="card"><div class="row"><b>돌봄 경험</b><b>3년 · 128회</b></div><div class="divider"></div><div class="row"><b>서비스 지역</b><span class="meta">마포구 · 서대문구</span></div><div class="divider"></div><div class="row"><b>가능 서비스</b><span class="meta">산책 · 방문 돌봄</span></div><div class="divider"></div><div class="row"><b>기본 요금</b><b class="price">30,000원 / 1시간</b></div></div>
+<div class="section-head"><h3>확인된 정보</h3></div><div class="card"><p>✓ 휴대전화 본인 인증</p><p>✓ 신분 확인 절차 완료</p><p>✓ 기본 돌봄 교육 이수</p><p class="sub">자격·보험은 별도 확인 항목이며 실제 보장 범위는 약관을 확인해야 합니다.</p></div>
+<div class="section-head"><h3>최근 후기</h3></div><div class="card"><b>“사진과 산책 기록을 꼼꼼하게 보내주셨어요.”</b><p class="meta">보호자 · 최근 이용 · ★★★★★</p></div>
+<div class="sticky-cta"><button class="btn primary full" onclick="go('booking')">예약 요청하기 · 30,000원~</button></div></section>
+<section id="booking" class="screen"><div class="eyebrow">BOOK A CARE</div><h1 class="title">돌봄 예약 요청</h1><p class="sub">필수 정보를 입력하면 시터에게 요청이 전달됩니다.</p>
+<div class="field"><label>돌봄 파트너</label><select id="bookingSitter"><option>김하늘</option><option>박서준</option><option>이소연</option></select></div>
+<div class="field"><label>돌봄 서비스</label><select id="serviceType"><option>방문 돌봄</option><option>산책</option><option>데이케어</option><option>숙박 돌봄</option></select></div>
+<div class="field"><label>반려동물 선택</label><select id="petName"><option>두부 · 강아지 · 소형</option><option>보리 · 고양이</option><option>새 반려동물 등록</option></select></div>
+<div class="grid2"><div class="field"><label>돌봄 날짜</label><input id="bookingDate" type="date" value="2026-12-20"></div><div class="field"><label>시작 시간</label><input id="bookingTime" type="time" value="09:00"></div></div>
+<div class="grid2"><div class="field"><label>이용 시간</label><select id="duration"><option value="1">1시간</option><option value="2">2시간</option><option value="3">3시간</option><option value="4">4시간</option></select></div><div class="field"><label>예상 금액</label><input id="amount" value="30,000원" readonly></div></div>
+<div class="field"><label>방문 지역/주소</label><input placeholder="예: 서울 마포구 월드컵북로"></div>
+<div class="field"><label>돌봄 요청사항</label><textarea placeholder="성격, 산책 시 주의사항, 투약 등 필요한 정보를 입력하세요."></textarea></div>
+<div class="notice">예약 요청 단계에서는 상세 주소와 출입 정보를 최소한으로 수집합니다. 예약 확정 후 안전한 전달 절차를 이용하세요.</div>
+<div class="divider"></div><div class="row"><span class="meta">예상 결제 금액</span><b class="price" id="totalAmount">30,000원</b></div>
+<div class="sticky-cta"><button class="btn primary full" onclick="submitBooking()">예약 요청 보내기</button></div>
+</section>
+<section id="reservations" class="screen"><div class="eyebrow">YOUR BOOKINGS</div><h1 class="title">예약 내역</h1><p class="sub">진행 상태와 돌봄 기록을 확인하세요.</p>
+<div class="chips"><button class="chip active" onclick="toggleChip(this)">전체</button><button class="chip" onclick="toggleChip(this)">요청 중</button><button class="chip" onclick="toggleChip(this)">확정</button><button class="chip" onclick="toggleChip(this)">완료</button></div>
+<div id="bookingList"><div class="card"><div class="row"><span class="badge">방문 돌봄</span><span class="status">시터 응답 대기</span></div><h3 style="font-size:16px">두부 · 김하늘 시터</h3><p class="meta">2026.12.20 (일) · 09:00–10:00</p><div class="divider"></div><div class="row"><b class="price">30,000원</b><button class="btn outline" onclick="toast('예약 상세 화면은 서버 연동 전 샘플입니다.')">상세 보기</button></div></div>
+<div class="card"><div class="row"><span class="badge">산책</span><span class="status" style="background:#e8f4ed;color:#28734f">예약 확정</span></div><h3 style="font-size:16px">보리 · 박서준 시터</h3><p class="meta">2026.12.14 (월) · 17:00–18:00</p><div class="divider"></div><div class="row"><b class="price">25,000원</b><button class="btn outline" onclick="go('chat')">시터와 채팅</button></div></div></div>
+</section>
+<section id="chat" class="screen"><div class="eyebrow">MESSAGES</div><h1 class="title">메시지</h1><p class="sub">예약과 연결된 대화만 안전하게 관리합니다.</p>
+<div class="card sitter" onclick="toast('대화 상세는 프로토타입 예시입니다.')"><div class="avatar">👩🏻</div><div style="flex:1"><h4>김하늘 시터</h4><div class="meta">두부 방문 돌봄 · 예약 요청 확인 중</div><div class="meta">안녕하세요. 아이의 성향을 조금 더 알려주실 수 있을까요?</div></div><span class="status">NEW</span></div>
+<div class="card sitter" onclick="toast('대화 상세는 프로토타입 예시입니다.')"><div class="avatar">👨🏻</div><div style="flex:1"><h4>박서준 시터</h4><div class="meta">산책 예약 · 12월 14일</div><div class="meta">산책 후 사진과 리포트를 보내드리겠습니다.</div></div></div>
+<div class="notice">연락처·계좌번호 등 외부 거래 유도 메시지는 주의하세요. 실제 서비스에서는 신고·차단 기능과 운영자 모니터링을 연결합니다.</div>
+</section>
+<section id="mypage" class="screen"><div class="eyebrow">MY PAWLINK</div><h1 class="title">마이페이지</h1><div class="card sitter"><div class="avatar">🐶</div><div><h3 style="margin:0;color:var(--navy)">정다운 보호자님</h3><div class="meta">반려동물 2마리 · 일반 회원</div></div></div>
+<div class="section-head"><h3>우리 아이 프로필</h3><button class="link" onclick="toast('반려동물 등록 폼을 열었습니다.')">+ 추가</button></div>
+<div class="card sitter"><div class="avatar">🐕</div><div style="flex:1"><h4>두부</h4><div class="meta">강아지 · 4살 · 소형견</div></div><button class="btn outline" onclick="toast('두부 프로필 편집은 데모입니다.')">수정</button></div>
+<div class="card sitter"><div class="avatar">🐈</div><div style="flex:1"><h4>보리</h4><div class="meta">고양이 · 2살</div></div><button class="btn outline" onclick="toast('보리 프로필 편집은 데모입니다.')">수정</button></div>
+<div class="section-head"><h3>계정 및 설정</h3></div>
+<div class="card"><p onclick="toast('회원 정보 화면 예시입니다.')">개인정보 관리　›</p><div class="divider"></div><p onclick="toast('결제 수단은 실제 연동 전입니다.')">결제 수단　›</p><div class="divider"></div><p onclick="toast('알림 설정 예시입니다.')">알림 설정　›</p><div class="divider"></div><p onclick="toast('도움말 예시입니다.')">고객센터 / 자주 묻는 질문　›</p><div class="divider"></div><p onclick="go('sitterMode')">펫시터로 활동하기　›</p></div>
+</section>
+<section id="sitterMode" class="screen"><button class="link" onclick="go('mypage')">← 마이페이지</button><div class="eyebrow">SITTER CENTER</div><h1 class="title">시터 활동 시작하기</h1><p class="sub">프로필과 서비스 정보를 등록하고 검증 심사를 요청하세요.</p>
+<div class="card"><div class="row"><b>프로필 작성</b><span class="status">미완료</span></div><div class="field"><label>소개</label><textarea placeholder="돌봄 경험과 전문 분야를 작성하세요."></textarea></div><div class="field"><label>가능 서비스</label><select><option>산책</option><option>방문 돌봄</option><option>데이케어</option><option>숙박 돌봄</option></select></div><div class="field"><label>서비스 지역</label><input placeholder="예: 마포구, 서대문구"></div><div class="field"><label>시간당 기본 요금</label><input type="number" placeholder="30000"></div><div class="field"><label>동시 돌봄 정원</label><select><option>1마리</option><option>2마리</option><option>3마리</option></select></div><button class="btn primary full" onclick="toast('프로필 임시 저장 완료(데모).')">프로필 임시 저장</button></div>
+<div class="notice">실제 예약 수락은 운영자 검증 및 서비스 유형별 법적 요건 확인 후 활성화됩니다.</div>
+</section>
+</main>
+<nav class="bottom">
+<button class="tab active" data-screen="home" onclick="go('home')"><span class="ico">⌂</span>홈</button>
+<button class="tab" data-screen="search" onclick="go('search')"><span class="ico">⌕</span>찾기</button>
+<button class="tab" data-screen="reservations" onclick="go('reservations')"><span class="ico">▣</span>예약</button>
+<button class="tab" data-screen="chat" onclick="go('chat')"><span class="ico">▤</span>채팅</button>
+<button class="tab" data-screen="mypage" onclick="go('mypage')"><span class="ico">◉</span>마이</button>
+</nav><div class="toast" id="toast"></div></div>
+<script>
+let selectedService='전체',selectedSitter='김하늘';
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300);}
+function chooseService(s){selectedService=s;go('search');document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.textContent.trim()===s));filterSitters();}
+function toggleChip(el){el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');selectedService=el.textContent.trim();filterSitters();}
+function filterSitters(){let region=document.getElementById('region').value.trim();let shown=0;document.querySelectorAll('#sitterResults .sitter').forEach(card=>{let ok=selectedService==='전체'||selectedService==='추천순'||(card.dataset.tags||'').includes(selectedService);card.style.display=ok?'flex':'none';if(ok)shown++;});document.getElementById('resultCount').textContent=shown;toast(region+' 조건으로 샘플 검색 결과를 갱신했습니다.');}
+function openSitter(name){selectedSitter=name;document.getElementById('detailName').textContent=name;document.getElementById('detailAvatar').textContent=name==='박서준'?'👨🏻':name==='이소연'?'👩🏼':'👩🏻';document.getElementById('bookingSitter').value=name;go('sitterDetail');}
+function updateAmount(){let n=Number(document.getElementById('duration').value||1)*30000;document.getElementById('amount').value=n.toLocaleString('ko-KR')+'원';document.getElementById('totalAmount').textContent=n.toLocaleString('ko-KR')+'원';}
+document.getElementById('duration').addEventListener('change',updateAmount);
+function submitBooking(){let date=document.getElementById('bookingDate').value;if(!date){toast('돌봄 날짜를 선택하세요.');return;}if(date<'2026-12-11'){toast('과거 날짜는 선택할 수 없습니다.');return;}let name=document.getElementById('bookingSitter').value;let d=document.getElementById('bookingDate').value;let time=document.getElementById('bookingTime').value;let price=document.getElementById('totalAmount').textContent;let item=document.createElement('div');item.className='card';item.innerHTML='<div class="row"><span class="badge">예약 요청</span><span class="status">시터 응답 대기</span></div><h3 style="font-size:16px">두부 · '+name+' 시터</h3><p class="meta">'+d+' · '+time+'</p><div class="divider"></div><div class="row"><b class="price">'+price+'</b><span class="meta">데모 요청</span></div>';document.getElementById('bookingList').prepend(item);toast('예약 요청이 데모 목록에 추가되었습니다. 실제 결제·전송은 수행하지 않습니다.');go('reservations');}
+</script></body></html>
